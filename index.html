@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boletim - FATEC (Simulação NSA)</title>
+  <style>
+    :root{
+      --red:#b60000;
+      --dark:#222;
+      --muted:#6d6f71;
+      --card:#fff;
+      --bg:#eef0f3;
+      --table-border:#cfcfcf;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, Arial, Helvetica, sans-serif;background:var(--bg);margin:0;color:var(--dark)}
+
+    /* Top header with logos (like NSA/CPS) */
+    .topbar{background:#fff;padding:18px 12px;border-bottom:1px solid #ddd}
+    .topbar .inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;gap:18px}
+    .logo{height:64px;object-fit:contain}
+    .logo.small{height:54px}
+    .brand-spacer{flex:1}
+
+    /* Black menu like original */
+    .menu{background:#222;color:#fff;padding:8px 12px}
+    .menu .inner{max-width:var(--max-width);margin:0 auto;display:flex;gap:8px;align-items:center}
+    .menu a{background:linear-gradient(#333,#111);padding:8px 12px;border-radius:3px;color:#fff;text-decoration:none;font-size:13px}
+    .menu a.logout{margin-left:auto;background:#c81f1f}
+
+    /* Main content */
+    .wrap{max-width:var(--max-width);margin:18px auto;padding:18px;background:var(--card);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+
+    .page-title{text-align:center;font-weight:700;color:var(--dark);margin-bottom:14px}
+    .subtitle{text-align:center;color:var(--muted);font-size:13px;margin-bottom:18px}
+
+    .student-row{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+    .student-photo{width:120px;height:140px;object-fit:cover;border:1px solid #d3d3d3;background:#f6f6f6}
+    .student-data p{margin:4px 0;font-size:14px}
+    .student-data p strong{color:#333}
+
+    /* Controls */
+    .controls{display:flex;gap:12px;align-items:center;justify-content:center;margin:8px 0 18px}
+    select{padding:8px;border-radius:4px;border:1px solid #ccc}
+    .note{color:#c0392b;font-size:13px;text-align:center}
+
+    /* Table style similar to NSA bulletin */
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    thead th{background:var(--red);color:white;padding:10px;border:1px solid var(--table-border);font-weight:600}
+    tbody td{padding:8px;border:1px solid var(--table-border);text-align:center}
+    tbody tr:nth-child(even){background:#fbfbfb}
+
+    /* small labels */
+    .small{font-size:12px;color:var(--muted)}
+
+    .bottom-summary{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px;padding:10px;background:#fff;border-radius:6px;border:1px solid #eee}
+
+    /* assessments area */
+    .assessments{margin-top:18px}
+    .assessments table thead th{background:#eee;color:#333}
+
+    footer{max-width:var(--max-width);margin:18px auto;text-align:center;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .topbar .inner{flex-wrap:wrap}
+      .student-row{flex-direction:column;align-items:center}
+      .menu .inner{overflow:auto}
+    }
+
+    @media (max-width:520px){
+      .logo{height:44px}
+      .student-photo{width:96px;height:112px}
+      thead th, tbody td{font-size:12px;padding:6px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR WITH LOGOS -->
+  <div class="topbar">
+    <div class="inner">
+      <!-- Fatec logo you provided -->
+      <img src="fatec_ra_metropolitana_sp_capital_zona_sul_cor.png" alt="Fatec" class="logo">
+
+      <!-- Placeholder CPS logo: replace /mnt/data/cps_logo.png with your file -->
+      <img src="Logo_CPS-01.png" alt="CPS" class="logo small" onerror="this.style.display='none'">
+
+      <div class="brand-spacer"></div>
+
+    
+  </div>
+
+  <!-- BLACK NAV MENU -->
+  <div class="menu">
+    <div class="inner">
+      <a href="#">Início</a>
+      <a href="#">Downloads</a>
+      <a href="#">Diário</a>
+      <a href="#" style="background:linear-gradient(#efefef,#ddd);color:#222">Boletim</a>
+      <a href="#">Professores</a>
+      <a href="#">Sugestões/Reclamações</a>
+      <a href="#">Cadastro</a>
+      <a href="#">Declarações</a>
+      <a href="#" class="logout">Sair</a>
+    </div>
+  </div>
+
+  <!-- MAIN WRAPPER (card) -->
+  <div class="wrap" role="main">
+    <div class="page-title">BOLETIM</div>
+    <div class="subtitle">Clique na menção para visualizar as avaliações realizadas em sala</div>
+
+    <!-- student info and photo (uses uploaded photo) -->
+    <div class="student-row">
+      <img src="1653959814854.jpeg" alt="Foto do estudante" class="student-photo">
+      <div class="student-data">
+        <p><strong>Nome:</strong> Matias Trindade dos Anjos</p>
+        <p><strong>Instituição:</strong> Fatec - Dom Paulo Evaristo Arns</p>
+        <p><strong>Curso/Série:</strong> Análise e Desenvolvimento de Sistemas - 2º Módulo</p>
+        <p><strong>RG:</strong> 50.759.295-5 &nbsp;&nbsp; <strong>CPF:</strong> 495.611.638-10</p>
+        <p><strong>Matrícula:</strong> 38142-09 &nbsp;&nbsp; <strong>Data de Nasc.:</strong> 20/03/2002</p>
+      </div>
+    </div>
+
+    <!-- module select and legend -->
+    <div class="controls">
+      <label for="modulo" class="small">Selecione o Módulo/Série:</label>
+      <select id="modulo"></select>
+    </div>
+
+    <div class="note small">MB = Muito Bom &nbsp; B = Bom &nbsp; R = Regular &nbsp; I = Insatisfatório &nbsp; NA = Não Avaliado</div>
+
+    <!-- main table (disciplines) -->
+    <div id="table-wrap">
+      <table id="disc-table">
+        <thead>
+          <tr>
+            <th>Componente curricular</th>
+            <th>1º Sem.</th>
+            <th>2º Sem.</th>
+            <th>Final</th>
+            <th>Global</th>
+            <th>Recla.</th>
+            <th>Aulas</th>
+            <th>Faltas</th>
+            <th>Freq %</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="bottom-summary small" style="margin-top:8px">
+        <div>Totais: <span id="tot-aulas">0</span> &nbsp; Faltas: <span id="tot-faltas">0</span></div>
+        <div>Frequência: <strong id="tot-freq">0%</strong></div>
+        <div>Situação do módulo/série: <strong id="tot-situ">Cursando</strong></div>
+      </div>
+    </div>
+
+    <!-- assessments -->
+    <div class="assessments">
+      <h3 style="margin:12px 0">Avaliações realizadas</h3>
+      <table>
+        <thead>
+          <tr><th>Instrumento</th><th>Data</th><th>Menção</th></tr>
+        </thead>
+        <tbody id="assess-body"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <footer>www.cps.sp.gov.br — Sistema NSA (simulado) — Uso apenas para estudos</footer>
+
+  <script>
+    /***** Dados de exemplo (você pode substituir por JSON real) *****/
+    const data = {
+      matricula: '38142-09',
+      moduloAtual: 2,
+      modulos:[
+        {id:1,name:'1º Módulo'},
+        {id:2,name:'2º Módulo'},
+        {id:3,name:'3º Módulo'}
+      ],
+      disciplinas:[
+        {nome:'Algoritmos e Lógica de Programação', notas:['MB','NA'],'aulas':45,'faltas':2,'situacao':'CURSANDO'},
+        {nome:'Engenharia de Software', notas:['B','NA'],'aulas':25,'faltas':5,'situacao':'CURSANDO'},
+        {nome:'Banco de Dados', notas:['MB','NA'],'aulas':25,'faltas':2,'situacao':'CURSANDO'},
+        {nome:'Estruturas de Dados', notas:['R','NA'],'aulas':20,'faltas':5,'situacao':'CURSANDO'},
+        {nome:'Programação Web', notas:['B','NA'],'aulas':45,'faltas':10,'situacao':'CURSANDO'},
+        {nome:'Sistemas Operacionais', notas:['MB','NA'],'aulas':25,'faltas':5,'situacao':'CURSANDO'}
+      ],
+      avaliacoes:[
+        {inst:'Debate',data:'26/07/2025',mencao:'MB'},
+        {inst:'Pesquisa',data:'19/08/2025',mencao:'B'},
+        {inst:'Pesquisa',data:'25/10/2025',mencao:'B'},
+        {inst:'Avaliação Dissertativa - Em Dupla',data:'28/11/2025',mencao:'NA'},
+        {inst:'Avaliação Dissertativa - Individual',data:'02/12/2025',mencao:'NA'}
+      ]
+    }
+
+    // monta select de módulos
+    const sel = document.getElementById('modulo')
+    data.modulos.forEach(m=>{
+      const opt = document.createElement('option')
+      opt.value = m.id
+      opt.textContent = m.name
+      if(m.id===data.moduloAtual) opt.selected=true
+      sel.appendChild(opt)
+    })
+
+    // render tabela
+    function renderTable(){
+      const tbody = document.querySelector('#disc-table tbody')
+      tbody.innerHTML=''
+      let totalAulas=0,totalFaltas=0
+      data.disciplinas.forEach(d=>{
+        const tr = document.createElement('tr')
+        const freq = ( (d.aulas-d.faltas)/d.aulas*100 )
+        tr.innerHTML = `
+          <td style="text-align:left;padding-left:10px">${d.nome}</td>
+          <td>${d.notas[0]||'-'}</td>
+          <td>${d.notas[1]||'-'}</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>${d.aulas}</td>
+          <td>${d.faltas}</td>
+          <td>${freq.toFixed(2)}%</td>
+          <td>${d.situacao}</td>
+        `
+        tbody.appendChild(tr)
+        totalAulas+=Number(d.aulas)
+        totalFaltas+=Number(d.faltas)
+      })
+      document.getElementById('tot-aulas').textContent = totalAulas
+      document.getElementById('tot-faltas').textContent = totalFaltas
+      const totFreq = ((totalAulas-totalFaltas)/totalAulas*100)
+      document.getElementById('tot-freq').textContent = isFinite(totFreq)?totFreq.toFixed(2)+'%':'0%'
+    }
+
+    function renderAssess(){
+      const body = document.getElementById('assess-body')
+      body.innerHTML=''
+      data.avaliacoes.forEach(a=>{
+        const tr = document.createElement('tr')
+        tr.innerHTML = `<td style="text-align:left;padding-left:8px"><a href="#">${a.inst}</a></td><td>${a.data}</td><td>${a.mencao}</td>`
+        body.appendChild(tr)
+      })
+    }
+
+    renderTable(); renderAssess();
+
+    // Example: make table editable / dynamic - add click to mention
+    document.querySelectorAll('#disc-table tbody td').forEach(td=>{
+      td.addEventListener('click',()=>{
+        // small interaction to show similarity with NSA where mentions are clickable
+        if(td.textContent.trim()=== 'MB' || td.textContent.trim()==='B' || td.textContent.trim()==='R'){
+          alert('Mostrar avaliações em sala (simulado)')
+        }
+      })
+    })
+
+    // Accessibility: support keyboard focus on menu links
+    document.querySelectorAll('.menu a').forEach(a=>a.setAttribute('tabindex','0'))
+  </script>
+</body>
+</html>
